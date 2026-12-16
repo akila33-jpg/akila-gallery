@@ -209,7 +209,7 @@ async function start3D() {
       if (portrait) { P.push(new V3(-p.side * 0.55, 1.6, pz + 2.1)); T.push(p.center.clone().add(new V3(0, -0.75, 0))); }
       else { P.push(new V3(-p.side * 1.0, 1.65, pz + 3.3)); T.push(p.center.clone().add(new V3(0, -0.1, 0))); }
     });
-    P.push(new V3(0, 2.05, Z1 + (portrait ? 9.5 : 7.2))); T.push(new V3(0, portrait ? 1.6 : 2.15, Z1));
+    P.push(new V3(0, portrait ? 2.4 : 2.05, Z1 + (portrait ? 4.4 : 7.2))); T.push(new V3(0, portrait ? 2.4 : 2.15, Z1));
     curveP = new THREE.CatmullRomCurve3(P, false, 'centripetal'); curveT = new THREE.CatmullRomCurve3(T, false, 'centripetal');
   }
   buildPath();
@@ -220,7 +220,7 @@ async function start3D() {
   }
   function focusPose(i, outP, outT) {
     const p = paintings[i];
-    if (portrait) { const d = new V3(0, -0.85, 0); outT.copy(p.center).add(d); outP.copy(p.center).addScaledVector(p.normal, 3.7).add(d); }
+    if (portrait) { const d = new V3(0, -0.85, 0).addScaledVector(p.right, 0.24); outT.copy(p.center).add(d); outP.copy(p.center).addScaledVector(p.normal, 3.7).add(d); }
     else { const off = p.right.clone().multiplyScalar(0.62); outT.copy(p.center).add(off); outP.copy(p.center).addScaledVector(p.normal, 2.45).add(off); }
   }
 
@@ -232,6 +232,11 @@ async function start3D() {
   const scrollToStop = (k, smooth) => window.scrollTo({ top: (k / (K - 1)) * maxScroll(), behavior: smooth ? 'smooth' : 'instant' });
   let sTarget = 0, sCur = 0;
   addEventListener('scroll', () => { sTarget = (scrollY / maxScroll()) * (K - 1); }, { passive: true });
+
+  // about panel: fade the bottom edge while more text is below
+  const aCard = document.querySelector('#about .about-card');
+  const aMore = () => aCard.classList.toggle('more', aCard.scrollTop + aCard.clientHeight < aCard.scrollHeight - 4);
+  aCard.addEventListener('scroll', aMore, { passive: true }); addEventListener('resize', aMore); aMore();
 
   // rail
   const rail = $('#rail');
