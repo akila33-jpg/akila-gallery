@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akila 阿錡拉｜移動的美術課 · 3D 線上展廳</title>
+<meta name="description" content="Akila 阿錡拉《移動的美術課》六幅作品的 3D 線上展廳。聯展《蛻變》，高雄市岡山文化中心，2026.12.02–12.27。">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230d0b09%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23e8c48a%22/%3E%3C/svg%3E">
+<link rel="preload" href="img/work-01-chaoyang.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<!-- ============ 3D MODE ============ -->
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas><div class="vignette"></div><div class="grain"></div></div>
+
+<div id="loader"><div class="loader-inner"><div class="loader-title">Akila 阿錡拉</div><div class="bar"><i id="barFill"></i></div><div class="pct" id="pct">0%</div></div></div>
+
+<header id="topbar">
+  <div class="brand">Akila <span>阿錡拉</span></div>
+  <div class="tb-right">
+    <button id="soundBtn" class="ghost sound" type="button" aria-label="音樂開關" aria-pressed="false" title="開啟音樂"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="slash" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button id="to2d" class="ghost" type="button">2D 瀏覽</button>
+  </div>
+</header>
+
+<section id="intro" class="hud">
+  <p class="kicker">聯展《蛻變》 · 高雄市岡山文化中心</p>
+  <h1 id="tagline" aria-label="生命的旅途，在行走之間尋找光。">生命的旅途，在行走之間尋找光。</h1>
+  <p class="series">《移動的美術課》 六幅作品 · 2026</p>
+  <p class="own">本線上展廳呈現聯展中楊忠錡（阿錡拉 Akila）的六幅作品《移動的美術課》</p>
+  <div class="hint"><span>向下滾動，走進展廳</span><i></i></div>
+</section>
+
+<section id="about" class="hud" aria-labelledby="aTitle">
+  <div class="about-card">
+    <p class="kicker">ABOUT · 關於展覽</p>
+    <h2 id="aTitle">聯展《蛻變》</h2>
+    <p class="about-sub">畫筆是我們的翅膀，色彩是我們的語言</p>
+    <p class="lead">2026 年中華民國唐氏症基金會歡喜工作坊創藝聯展《蛻變》<br>12 月 2 日至 27 日，在岡山文化中心藝文廊道展出中。</p>
+    <p>謝謝指導老師王慶祥（韋伯）老師、楊忠錡（阿錡）老師，以及不辭辛勞、催生本次展覽的歡喜工作坊王富玉主任，以及辛苦的社工。因為有你們的付出，我們才有機會站上這個舞台。</p>
+    <p>這次展覽呈現學員們十年來的創作歷程，從小小毛毛蟲，蛻變成美麗的蝴蝶。</p>
+    <p>副標題是「畫筆是我們的翅膀，色彩是我們的語言」，希望能和關心我們的社會大眾，分享成果與喜悅。</p>
+    <p>展場共 36 幅作品，包括學員創作 24 幅，以及兩位指導老師王慶祥、楊忠錡各 6 幅，希望藉由作品傳遞我們歡喜的心情。</p>
+    <p>期盼您能來參觀指教，給同學們一點鼓勵。也祝福您新的一年平安順心，歡迎追蹤我們工作坊 2027 年的最新動態。</p>
+    <p class="own">本線上展廳呈現聯展中楊忠錡（阿錡拉 Akila）的六幅作品《移動的美術課》</p>
+  </div>
+</section>
+
+<aside id="card" class="hud" aria-live="polite">
+  <div class="num"><b id="cNum">01</b> / 06</div>
+  <h2 id="cTitle">〈朝陽〉</h2>
+  <p class="meta">2026 · 70 × 90 cm · 壓克力顏料、畫布</p>
+  <p class="tap">點擊畫作，靠近細看</p>
+</aside>
+
+<section id="outro" class="hud">
+  <p class="kicker">Akila 阿錡拉</p>
+  <h2>聯展《蛻變》</h2>
+  <p class="sub">畫筆是我們的翅膀，色彩是我們的語言</p>
+  <p class="place">高雄市岡山文化中心</p>
+  <p class="date">2026.12.02 — 12.27</p>
+  <p class="line">生命的旅途，在行走之間尋找光。</p>
+  <p class="own">本線上展廳呈現聯展中楊忠錡（阿錡拉 Akila）的六幅作品《移動的美術課》</p>
+  <button id="again" class="ghost" type="button">回到入口</button>
+</section>
+
+<nav id="rail" aria-label="作品導覽"></nav>
+
+<div id="focus" class="hud" role="dialog" aria-modal="false" aria-labelledby="fTitle">
+  <button id="fClose" class="close ghost" type="button" aria-label="返回展廳">返回展廳 ✕</button>
+  <div class="fcard">
+    <div class="num" id="fNum">01 / 06</div>
+    <h2 id="fTitle">〈朝陽〉</h2>
+    <dl>
+      <dt>系列</dt><dd>《移動的美術課》</dd>
+      <dt>年份</dt><dd>2026</dd>
+      <dt>尺寸</dt><dd>70 × 90 cm</dd>
+      <dt>媒材</dt><dd>壓克力顏料、畫布</dd>
+      <dt>展出</dt><dd>聯展《蛻變》<br>高雄市岡山文化中心<br>2026.12.02 — 12.27</dd>
+    </dl>
+    <div class="fnav"><button id="fPrev" class="ghost" type="button">← 上一幅</button><button id="fNext" class="ghost" type="button">下一幅 →</button></div>
+  </div>
+</div>
+
+<div id="scroller" aria-hidden="true"></div>
+
+<!-- ============ 2D FALLBACK ============ -->
+<main id="flat" hidden>
+  <section class="f-hero">
+    <p class="kicker">Akila 阿錡拉</p>
+    <h1>生命的旅途，<br>在行走之間尋找光。</h1>
+    <p class="series">《移動的美術課》 六幅作品 · 2026</p>
+    <p class="f-ex">聯展《蛻變》 · 高雄市岡山文化中心 · 2026.12.02 — 12.27</p>
+    <button id="to3d" class="ghost" type="button" hidden>進入 3D 展廳</button>
+  </section>
+  <section class="f-about" aria-labelledby="faTitle">
+    <p class="kicker">ABOUT · 關於展覽</p>
+    <h2 id="faTitle">聯展《蛻變》</h2>
+    <p class="about-sub">畫筆是我們的翅膀，色彩是我們的語言</p>
+    <p class="lead">2026 年中華民國唐氏症基金會歡喜工作坊創藝聯展《蛻變》<br>12 月 2 日至 27 日，在岡山文化中心藝文廊道展出中。</p>
+    <p>謝謝指導老師王慶祥（韋伯）老師、楊忠錡（阿錡）老師，以及不辭辛勞、催生本次展覽的歡喜工作坊王富玉主任，以及辛苦的社工。因為有你們的付出，我們才有機會站上這個舞台。</p>
+    <p>這次展覽呈現學員們十年來的創作歷程，從小小毛毛蟲，蛻變成美麗的蝴蝶。</p>
+    <p>副標題是「畫筆是我們的翅膀，色彩是我們的語言」，希望能和關心我們的社會大眾，分享成果與喜悅。</p>
+    <p>展場共 36 幅作品，包括學員創作 24 幅，以及兩位指導老師王慶祥、楊忠錡各 6 幅，希望藉由作品傳遞我們歡喜的心情。</p>
+    <p>期盼您能來參觀指教，給同學們一點鼓勵。也祝福您新的一年平安順心，歡迎追蹤我們工作坊 2027 年的最新動態。</p>
+    <p class="own">本線上展廳呈現聯展中楊忠錡（阿錡拉 Akila）的六幅作品《移動的美術課》</p>
+  </section>
+  <section class="f-grid" id="fgrid"></section>
+  <footer class="f-foot"><p>生命的旅途，在行走之間尋找光。</p><p class="small">© 2026 Akila 阿錡拉</p></footer>
+</main>
+
+<noscript><style>#stage,#loader,#topbar,.hud,#rail,#scroller{display:none!important}#flat{display:block!important}</style></noscript>
+<script type="module" src="music.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
